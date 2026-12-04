@@ -1,0 +1,39 @@
+10 / 13 / 2025 19:18UnhandledException
+
+version 1.9.99.34740 built on 13/10/2025 19:17
+Oops, ppInk crashed! Please include the following information if you plan to contact the developers:
+
+You seem to face the regression produced by Windows 24H2 Update.
+Try to revert microsoft.ink.dll running **as an admin** `install_microsoft_ink_dll.bat`
+
+Stack Trace:
+   à gInk.Root.SetDefaultPens() dans E:\ppink.src\ppInk\src\Root.cs:ligne 937
+   à gInk.Root..ctor() dans E:\ppink.src\ppInk\src\Root.cs:ligne 532
+   à gInk.Program.Main(String[] args) dans E:\ppink.src\ppInk\src\Program.cs:ligne 126
+
+10 / 13 / 2025 19:23UnhandledException
+
+version 1.9.100.34900 built on 13/10/2025 19:23
+Oops, ppInk crashed! Please include the following information if you plan to contact the developers:
+
+You seem to face the regression produced by Windows 24H2 Update.
+Try to revert microsoft.ink.dll running **as an admin** `install_microsoft_ink_dll.bat`
+
+Stack Trace:
+   à gInk.Root.SetDefaultPens() dans E:\ppink.src\ppInk\src\Root.cs:ligne 937
+   à gInk.Root..ctor() dans E:\ppink.src\ppInk\src\Root.cs:ligne 532
+   à gInk.Program.Main(String[] args) dans E:\ppink.src\ppInk\src\Program.cs:ligne 126
+
+10 / 13 / 2025 19:23UnhandledException
+
+version 1.9.100.34900 built on 13/10/2025 19:23
+Oops, ppInk crashed! Please include the following information if you plan to contact the developers:
+
+You seem to face the regression produced by Windows 24H2 Update.
+Try to revert microsoft.ink.dll running **as an admin** `install_microsoft_ink_dll.bat`
+
+Stack Trace:
+   à gInk.Root.SetDefaultPens() dans E:\ppink.src\ppInk\src\Root.cs:ligne 937
+   à gInk.Root..ctor() dans E:\ppink.src\ppInk\src\Root.cs:ligne 532
+   à gInk.Program.Main(String[] args) dans E:\ppink.src\ppInk\src\Program.cs:ligne 126
+
