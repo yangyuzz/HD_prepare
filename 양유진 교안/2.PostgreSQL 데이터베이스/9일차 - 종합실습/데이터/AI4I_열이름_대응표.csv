@@ -1,0 +1,18 @@
+﻿구분,원본 열 이름,SQL 열 이름,한글 이름,단위,값 설명
+원본,UDI,udi,공정 번호,,1~10000 일련번호 (기본키)
+원본,Product ID,product_id,제품 번호,,등급 글자 + 일련번호 (예: M14860)
+원본,Type,product_type,제품 등급,,L 저품질 / M 중품질 / H 고품질
+원본,Air temperature [K],air_temp_k,공기 온도,K (켈빈),섭씨 = 켈빈 - 273.15
+원본,Process temperature [K],process_temp_k,공정 온도,K (켈빈),섭씨 = 켈빈 - 273.15
+원본,Rotational speed [rpm],rotational_speed_rpm,회전 속도,rpm (분당 회전수),
+원본,Torque [Nm],torque_nm,토크,Nm (뉴턴미터),회전시키는 힘
+원본,Tool wear [min],tool_wear_min,공구 사용 시간,분,공구를 바꾼 뒤 쌓인 사용 시간
+원본,Machine failure,machine_failure,고장 여부,,1 고장 / 0 고장 아님
+원본,TWF,twf,공구 마모 고장,,1 해당 / 0 해당 없음
+원본,HDF,hdf,방열 고장,,1 해당 / 0 해당 없음
+원본,PWF,pwf,동력 고장,,1 해당 / 0 해당 없음
+원본,OSF,osf,과부하 고장,,1 해당 / 0 해당 없음
+원본,RNF,rnf,무작위 고장,,1 해당 / 0 해당 없음
+추가 (mfg.v_ai4i_analysis),,type_name_ko,제품 등급 이름,,코드표 mfg.product_type_code에서 가져온 값
+추가 (mfg.v_ai4i_analysis),,failure_mode_count,고장 유형 개수,개,twf~rnf 중 1인 열의 개수 (이 데이터에서는 0~3)
+추가 (mfg.v_ai4i_analysis),,quality_flag,품질 표시,,일치 / 고장인데_유형없음 / 유형있는데_고장아님

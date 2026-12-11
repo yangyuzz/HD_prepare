@@ -4,7 +4,8 @@
 -- SQL 한 문장에 커서를 두고 Ctrl+Enter로 실행하세요.
 -- 예상 실행 결과는 초기 hd 데이터 기준입니다. 총 행 수, 열 이름, 예시 값 순서로 확인하세요.
 -- 교안 쪽수는 원본에 표시된 번호이며, 번호가 다른 경우 실제 슬라이드 위치를 함께 표시했습니다.
--- 집에서 복습한 뒤 제출하는 기본과제 15문항입니다.
+-- 집에서 복습한 뒤 제출하는 기본과제 12문항입니다.
+-- 더 연습하고 싶다면 같은 폴더의 PostgreSQL_07장_서브쿼리_선택심화과제.sql을 이어서 풀어 보세요.
 -- 각 문항에서 SQL을 직접 작성한 뒤 예상 실행 결과와 비교하세요.
 
 -- -----------------------------------------------------------------------------
@@ -202,45 +203,7 @@ ORDER BY d.department_id;
 
 -- -----------------------------------------------------------------------------
 
--- [기본과제 08] ALL과 직무 필터
--- 교안에서 찾기: 교안 16쪽
--- 교안 설명: 15, 16쪽
--- 문제: 영업직 전체 급여보다 높은 급여를 받는 직원 중 영업직이 아닌 직원 수를 ALL로 구하시오.
-
--- 모범답안
-
-SELECT COUNT(*) AS non_sales_above_all_sales
-FROM employees
-WHERE job_id <> 'SALES'
-  AND salary > ALL (SELECT salary FROM employees WHERE job_id = 'SALES');
-
--- 예상 실행 결과 | 총 1행
--- non_sales_above_all_sales
--- 25
-
--- 풀이 확인: 영업직 급여 모두를 넘겨야 하고 바깥에서 영업직 제외.
-
--- -----------------------------------------------------------------------------
-
--- [기본과제 09] ANY로 급여 범위 비교
--- 교안에서 찾기: 교안 16쪽
--- 교안 설명: 15, 16쪽
--- 문제: DATA 직무 급여 중 하나보다 급여가 높은 직원 수를 ANY로 구하시오.
-
--- 모범답안
-
-SELECT COUNT(*) AS higher_than_any_data FROM employees
-WHERE salary > ANY (SELECT salary FROM employees WHERE job_id = 'DATA');
-
--- 예상 실행 결과 | 총 1행
--- higher_than_any_data
--- 41
-
--- 풀이 확인: 급여가 DATA 직무의 급여 중 하나라도 넘으면 조건을 만족한다.
-
--- -----------------------------------------------------------------------------
-
--- [기본과제 10] 독립 EXISTS 진위값
+-- [기본과제 08] 독립 EXISTS 진위값
 -- 교안에서 찾기: 교안 23쪽
 -- 교안 설명: 23, 25쪽
 -- 문제: 판교(location_id=2)에 부서가 하나라도 있는지 EXISTS로 TRUE/FALSE를 확인하시오.
@@ -257,7 +220,7 @@ SELECT EXISTS(SELECT 1 FROM departments WHERE location_id = 2) AS has_pangyo_dep
 
 -- -----------------------------------------------------------------------------
 
--- [기본과제 11] 부서 직원 수 파생 테이블
+-- [기본과제 09] 부서 직원 수 파생 테이블
 -- 교안에서 찾기: 교안 27쪽 (슬라이드 26)
 -- 교안 설명: 27, 28, 29쪽
 -- 문제: 부서별 직원 수를 FROM 서브쿼리로 계산하고 인원 10명 이상인 부서번호·직원 수를 조회하시오.
@@ -283,7 +246,7 @@ ORDER BY t.headcount DESC, t.department_id;
 
 -- -----------------------------------------------------------------------------
 
--- [기본과제 12] 직무 평균급여 파생 테이블
+-- [기본과제 10] 직무 평균급여 파생 테이블
 -- 교안에서 찾기: 교안 29쪽 (슬라이드 28)
 -- 교안 설명: 27, 28, 29쪽
 -- 문제: 직무별 평균 급여를 계산한 파생 테이블에서 평균이 550만 원 이상인 직무와 평균 급여를 구하시오. 평균 높은 순 정렬.
@@ -309,7 +272,7 @@ ORDER BY t.avg_salary DESC, t.job_id;
 
 -- -----------------------------------------------------------------------------
 
--- [기본과제 13] 급여와 전체 평균 차이
+-- [기본과제 11] 급여와 전체 평균 차이
 -- 교안에서 찾기: 교안 31쪽 (슬라이드 30)
 -- 교안 설명: 30, 31쪽
 -- 문제: 급여 높은 직원 5명을 뽑아 사번·이름·급여·전체 평균·평균과의 차이를 표시하시오. SELECT 스칼라 서브쿼리를 사용하시오.
@@ -333,7 +296,7 @@ LIMIT 5;
 
 -- -----------------------------------------------------------------------------
 
--- [기본과제 14] HAVING으로 부서 평균 비교
+-- [기본과제 12] HAVING으로 부서 평균 비교
 -- 교안에서 찾기: 교안 33쪽 (슬라이드 32)
 -- 교안 설명: 08, 33쪽
 -- 문제: 직원이 속한 부서 중 회사 전체 평균보다 평균 급여가 높은 부서를 조회하시오. 평균 높은 순으로 정렬하시오.
@@ -354,52 +317,3 @@ ORDER BY AVG(salary) DESC, department_id;
 -- 50 | 5381818
 
 -- 풀이 확인: 안쪽 회사 평균을 HAVING에 넣는다.
-
--- -----------------------------------------------------------------------------
-
--- [기본과제 15] 중첩 파생 테이블
--- 교안에서 찾기: 교안 38쪽 (슬라이드 36)
--- 교안 설명: 27, 28, 29, 37, 38쪽
--- 문제: 부서별 평균을 먼저 구하고 500만 원을 초과하는 부서만 남긴 뒤 평균 급여 높은 순으로 정렬하시오. FROM 서브쿼리 두 겹(t1,t2)을 사용하시오.
-
--- 모범답안
-
-SELECT t2.department_id, ROUND(t2.avg_salary, 0) AS avg_salary
-FROM (
-    SELECT t1.department_id, t1.avg_salary
-    FROM (
-        SELECT department_id, AVG(salary) AS avg_salary
-        FROM employees
-        WHERE department_id IS NOT NULL
-        GROUP BY department_id
-    ) AS t1
-    WHERE t1.avg_salary > 5000000
-) AS t2
-ORDER BY t2.avg_salary DESC, t2.department_id;
-
--- 예상 실행 결과 | 총 4행 중 앞 3행
--- department_id | avg_salary
--- 10 | 6133333
--- 40 | 5743750
--- 50 | 5381818
-
--- 풀이 확인: t1은 부서별 평균 계산, t2는 500만 원 초과 필터링을 맡는다. 마지막 SELECT에서 평균으로 정렬하고 표시할 값만 반올림한다.
-
--- 다른 풀이
--- WITH로 집계와 필터에 이름 붙이기. WITH 절에서 단계별 결과에 이름을 붙인다. 먼저 부서별 평균을 계산하고, 그 결과에서 조건을 만족하는 부서만 남긴다.
--- 문제에서 문법을 지정한 경우 모범답안의 문법으로 먼저 작성하세요.
-
-WITH department_averages AS (
-    SELECT department_id, AVG(salary) AS avg_salary
-    FROM employees
-    WHERE department_id IS NOT NULL
-    GROUP BY department_id
-),
-filtered_departments AS (
-    SELECT department_id, avg_salary
-    FROM department_averages
-    WHERE avg_salary > 5000000
-)
-SELECT department_id, ROUND(avg_salary, 0) AS avg_salary
-FROM filtered_departments
-ORDER BY filtered_departments.avg_salary DESC, department_id;

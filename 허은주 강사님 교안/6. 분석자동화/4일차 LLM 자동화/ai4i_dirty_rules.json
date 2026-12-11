@@ -1,0 +1,28 @@
+{
+  "dataset": "ai4i_dirty.csv",
+  "version": "1.3",
+  "description": "AI4I 오류 주입 사본의 데이터 사전과 허용 기준",
+  "notes": [
+    "dtype 은 추정 결과가 아니라 열의 의미로 정한 자료형이다.",
+    "unit, allowed_min, allowed_max, allowed_values 가 null 이면 해당 없음 또는 미정이다. basis 에 구분을 적는다.",
+    "air_temperature_k 의 허용 범위는 실습용 가정이며 실제 공정 기준이 아니다.",
+    "단위는 AI4I 원본 열 이름(예: Air temperature [K])을 근거로 한다.",
+    "clean_rules 와 value_map 은 표기 정리에 쓰는 값이다. 적용 방법은 실습 요청문에서 정한다."
+  ],
+  "columns": [
+    {"name": "udi", "role": "식별자", "dtype": "문자열", "unit": null, "allowed_min": null, "allowed_max": null, "allowed_values": null, "basis": "해당 없음: 행을 구분하는 값이며 계산 대상이 아니다"},
+    {"name": "product_id", "role": "식별자", "dtype": "문자열", "unit": null, "allowed_min": null, "allowed_max": null, "allowed_values": null, "basis": "해당 없음: 제품을 구분하는 값이며 계산 대상이 아니다"},
+    {"name": "product_type", "role": "범주", "dtype": "문자열", "unit": null, "allowed_min": null, "allowed_max": null, "allowed_values": ["L", "M", "H"], "value_map": {"l": "L", "m": "M", "h": "H"}, "basis": "AI4I 원본 설명: 제품 품질 등급 L · M · H"},
+    {"name": "air_temperature_k", "role": "측정값", "dtype": "실수", "unit": "K", "allowed_min": 290, "allowed_max": 310, "allowed_values": null, "basis": "실습용 가정"},
+    {"name": "process_temperature_k", "role": "측정값", "dtype": "실수", "unit": "K", "allowed_min": null, "allowed_max": null, "allowed_values": null, "basis": "미정"},
+    {"name": "rotational_speed_rpm", "role": "측정값", "dtype": "정수", "unit": "rpm", "allowed_min": null, "allowed_max": null, "allowed_values": null, "clean_rules": {"remove_thousands_separator": true, "remove_unit_suffix": "rpm", "missing_tokens": ["-", "미측정"]}, "basis": "미정"},
+    {"name": "torque_nm", "role": "측정값", "dtype": "실수", "unit": "Nm", "allowed_min": null, "allowed_max": null, "allowed_values": null, "basis": "미정"},
+    {"name": "tool_wear_min", "role": "측정값", "dtype": "정수", "unit": "min", "allowed_min": null, "allowed_max": null, "allowed_values": null, "basis": "미정"},
+    {"name": "machine_failure", "role": "관심 결과", "dtype": "정수", "unit": null, "allowed_min": 0, "allowed_max": 1, "allowed_values": null, "basis": "AI4I 원본 설명: 고장 여부 (1 = 고장)"},
+    {"name": "twf", "role": "관심 결과", "dtype": "정수", "unit": null, "allowed_min": 0, "allowed_max": 1, "allowed_values": null, "basis": "AI4I 원본 설명: 공구 마모 고장 여부"},
+    {"name": "hdf", "role": "관심 결과", "dtype": "정수", "unit": null, "allowed_min": 0, "allowed_max": 1, "allowed_values": null, "basis": "AI4I 원본 설명: 열 방출 고장 여부"},
+    {"name": "pwf", "role": "관심 결과", "dtype": "정수", "unit": null, "allowed_min": 0, "allowed_max": 1, "allowed_values": null, "basis": "AI4I 원본 설명: 전력 고장 여부"},
+    {"name": "osf", "role": "관심 결과", "dtype": "정수", "unit": null, "allowed_min": 0, "allowed_max": 1, "allowed_values": null, "basis": "AI4I 원본 설명: 과부하 고장 여부"},
+    {"name": "rnf", "role": "관심 결과", "dtype": "정수", "unit": null, "allowed_min": 0, "allowed_max": 1, "allowed_values": null, "basis": "AI4I 원본 설명: 무작위 고장 여부"}
+  ]
+}
